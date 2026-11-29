@@ -23,6 +23,7 @@
   };
   const SOURCE_REPO_URL = "https://github.com/isaddiq/BIM2Reuse";
   const AUTHOR_URL = "https://isaddiq.github.io/";
+  const COFFEE_URL = "https://buymeacoffee.com/saddiqr97z";
   const EMPTY_RECORDS = {};
   const SLAB_CLASSES = ["IfcSlab", "IfcSlabStandardCase", "IfcSlabElementedCase", "IfcCovering", "IfcRoof"];
   const CATEGORY_COLORS = {
@@ -109,7 +110,8 @@
       onToggleTheme,
       onLoadSample,
       onHome,
-      onOpenDemo
+      onOpenDemo,
+      isHome
     } = props;
     const [q, setQ] = useState("");
     const [focused, setFocused] = useState(false);
@@ -171,7 +173,7 @@
     } }, /* @__PURE__ */ React.createElement(Icons.Cube, { size: 15 }), " Open sample: ", smp.name)), /* @__PURE__ */ React.createElement("button", { type: "button", role: "menuitem", onClick: () => {
       setMenu(false);
       onOpenDemo();
-    } }, /* @__PURE__ */ React.createElement(Icons.Building, { size: 15 }), " Open demo: building survey"), /* @__PURE__ */ React.createElement("div", { className: "menu-sep" }), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: SOURCE_REPO_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Github, { size: 15 }), " Source code ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" })), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: AUTHOR_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Globe, { size: 15 }), " Author ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" }))))));
+    } }, /* @__PURE__ */ React.createElement(Icons.Building, { size: 15 }), " Open demo: building survey"), /* @__PURE__ */ React.createElement("div", { className: "menu-sep" }), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: SOURCE_REPO_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Github, { size: 15 }), " Source code ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" })), /* @__PURE__ */ React.createElement("a", { role: "menuitem", href: AUTHOR_URL, target: "_blank", rel: "noopener noreferrer" }, /* @__PURE__ */ React.createElement(Icons.Globe, { size: 15 }), " Author ", /* @__PURE__ */ React.createElement(Icons.External, { size: 12, className: "trail" })))), isHome ? /* @__PURE__ */ React.createElement("a", { className: "coffee-btn", href: COFFEE_URL, target: "_blank", rel: "noopener noreferrer", title: "Support BIM2REUSE on Buy Me a Coffee" }, /* @__PURE__ */ React.createElement(Icons.Coffee, { size: 16 }), /* @__PURE__ */ React.createElement("span", null, "Buy me a coffee")) : /* @__PURE__ */ React.createElement("a", { className: "icon-btn coffee-icon", href: COFFEE_URL, target: "_blank", rel: "noopener noreferrer", "aria-label": "Buy me a coffee", title: "Buy me a coffee" }, /* @__PURE__ */ React.createElement(Icons.Coffee, { size: 16 }))));
   }
   function SaveAsDialog({ initial, onClose, onSave }) {
     const [name, setName] = useState(initial);
@@ -1352,7 +1354,8 @@
         onToggleTheme: () => setThemePref(theme === "dark" ? "light" : "dark"),
         onLoadSample: loadSample,
         onHome: () => setModule("overview"),
-        onOpenDemo: openDemoSurvey
+        onOpenDemo: openDemoSurvey,
+        isHome: module === "overview" && !(model && summary)
       }
     ), /* @__PURE__ */ React.createElement("input", { ref: fileInputRef, type: "file", accept: ".ifc", hidden: true, onChange: async (e) => {
       var _a;

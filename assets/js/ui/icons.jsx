@@ -11,6 +11,7 @@ const ICON_PATHS = {
   Search: <><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></>,
   Sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4" /></>,
   Moon: <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />,
+  Coffee: <><path d="M6 2.5v2M10 2.5v2M14 2.5v2" /><path d="M16.5 8.5a1 1 0 0 1 1 1v7.5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9.5a1 1 0 0 1 1-1Z" /><path d="M17.5 10.5h1a3 3 0 0 1 0 6h-1" /></>,
   ChevronDown: <path d="m6 9 6 6 6-6" />,
   ChevronRight: <path d="m9 6 6 6-6 6" />,
   Eye: <><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /></>,

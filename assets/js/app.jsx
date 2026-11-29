@@ -31,6 +31,7 @@ const DEMO_SURVEY = {
 };
 const SOURCE_REPO_URL = 'https://github.com/isaddiq/BIM2Reuse';
 const AUTHOR_URL = 'https://isaddiq.github.io/';
+const COFFEE_URL = 'https://buymeacoffee.com/saddiqr97z';
 
 const EMPTY_RECORDS = {};
 const SLAB_CLASSES = ['IfcSlab', 'IfcSlabStandardCase', 'IfcSlabElementedCase', 'IfcCovering', 'IfcRoof'];
@@ -116,7 +117,7 @@ function BrandMark({ size = 32 }) {
 function TopBar(props) {
   const {
     model, project, saveStatus, onRename, onNew, onOpen, onSave, onSaveAs, onImport, exportItems, onSearch, searchRef,
-    processing, onHelp, theme, onToggleTheme, onLoadSample, onHome, onOpenDemo,
+    processing, onHelp, theme, onToggleTheme, onLoadSample, onHome, onOpenDemo, isHome,
   } = props;
   const [q, setQ] = useState('');
   const [focused, setFocused] = useState(false);
@@ -212,6 +213,9 @@ function TopBar(props) {
             </div>
           )}
         </div>
+        {isHome
+          ? <a className="coffee-btn" href={COFFEE_URL} target="_blank" rel="noopener noreferrer" title="Support BIM2REUSE on Buy Me a Coffee"><Icons.Coffee size={16} /><span>Buy me a coffee</span></a>
+          : <a className="icon-btn coffee-icon" href={COFFEE_URL} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee" title="Buy me a coffee"><Icons.Coffee size={16} /></a>}
       </div>
     </header>
   );
@@ -1286,6 +1290,7 @@ function App() {
         onLoadSample={loadSample}
         onHome={() => setModule('overview')}
         onOpenDemo={openDemoSurvey}
+        isHome={module === 'overview' && !(model && summary)}
       />
       <input ref={fileInputRef} type="file" accept=".ifc" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ''; await loadIfcFile(f); }} />
 

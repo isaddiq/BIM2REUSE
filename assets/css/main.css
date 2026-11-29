@@ -220,6 +220,20 @@ body.is-resizing .viewer-wrap { pointer-events: none; }
 
 .topbar-spacer { flex: 1 1 auto; min-width: 8px; }
 .topbar-tools { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+/* Buy Me a Coffee: full button on the start page, icon elsewhere. */
+.coffee-btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 32px; margin-left: 6px; padding: 0 12px;
+  font-size: 13px; font-weight: 600; white-space: nowrap; text-decoration: none;
+  color: #1b1b1b; background: #ffdd00; border: 1px solid #f0cf00; border-radius: 999px;
+  transition: background 0.12s, box-shadow 0.12s;
+}
+.coffee-btn:hover { background: #ffe433; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); color: #1b1b1b; }
+.coffee-icon { text-decoration: none; }
+.icon-btn.coffee-icon:hover:not(:disabled) { color: #c99a00; }
+@media (max-width: 560px) {
+  .coffee-btn { width: 32px; padding: 0; justify-content: center; }
+  .coffee-btn span { display: none; }
+}
 
 .search {
   position: relative;
